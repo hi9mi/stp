@@ -1,0 +1,33 @@
+# C++ — compiled binaries
+/cpp/lab*/lab[0-9]*
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.so
+*.dll
+
+# Java — compiled classes
+*.class
+*.jar
+
+# Build directories
+build/
+dist/
+out/
+target/
+cmake-build-*/
+
+# IDE
+.idea/
+.zed/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+~$*.docx

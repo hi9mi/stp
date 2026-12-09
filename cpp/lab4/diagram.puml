@@ -1,0 +1,31 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+enum CopyType {
+    Shallow
+    Deep
+}
+
+class School {
+    - students: std::shared_ptr<int>
+    - teachers: int
+
+    + School()
+    + School(students: int, teachers: int)
+    + School(other: const School&)
+    + School(other: const School&, type: CopyType)
+    + SetStudents(value: int): void
+    + SetTeachers(value: int): void
+    + GetStudents(): int
+    + GetTeachers(): int
+    + GetRatio(): double
+    + Display(): void
+}
+
+School ..> CopyType : uses
+
+@enduml

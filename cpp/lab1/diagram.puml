@@ -1,0 +1,35 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+class School {
+    - students: int
+    - teachers: int
+
+    + Init(students: int, teachers: int): void
+    + Read(): void
+    + Display(): void
+    + GetStudents(): int
+    + GetTeachers(): int
+    + GetRatio(): double
+}
+
+class EducationDepartment {
+    - school1: School
+    - school2: School
+    - school3: School
+    - inspectors: int
+
+    + Init(school1: const School&, school2: const School&, school3: const School&, inspectors: int): void
+    + Read(): void
+    + Display(): void
+    + GetTotalPeople(): int
+    + GetMaxRatioSchool(): School
+}
+
+EducationDepartment "1" *-- "3" School
+
+@enduml
