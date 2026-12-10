@@ -1,0 +1,84 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+class School {
+    - students: int
+    - teachers: int
+
+    + School()
+    + School(students: int, teachers: int)
+    + GetStudents(): int
+    + GetTeachers(): int
+    + GetRatio(): double
+    + Display(): void
+}
+
+class Gymnasium {
+    - isGymnasium: int
+
+    + Gymnasium()
+    + Gymnasium(students: int, teachers: int, isGymnasium: int)
+    + GetRatio(): double {override}
+    + Display(): void {override}
+}
+
+abstract class EducationDepartment {
+    {abstract} + GetAverageRatio(): double
+    {abstract} + Display(): void
+}
+
+class SchoolDepartment {
+    - school1: School
+    - school2: School
+
+    + SchoolDepartment(school1: School, school2: School)
+    + GetAverageRatio(): double {override}
+    + Display(): void {override}
+}
+
+class GymDepartment {
+    - gymnasium1: Gymnasium
+    - gymnasium2: Gymnasium
+
+    + GymDepartment(gymnasium1: Gymnasium, gymnasium2: Gymnasium)
+    + GetAverageRatio(): double {override}
+    + Display(): void {override}
+}
+
+class MixedDepartment {
+    - school: School
+    - gymnasium: Gymnasium
+
+    + MixedDepartment(school: School, gymnasium: Gymnasium)
+    + GetAverageRatio(): double {override}
+    + Display(): void {override}
+}
+
+class Main {
+    {static} + main(args: String[]): void
+}
+
+School <|-- Gymnasium
+
+EducationDepartment <|-- SchoolDepartment
+EducationDepartment <|-- GymDepartment
+EducationDepartment <|-- MixedDepartment
+
+SchoolDepartment "1" o-- "2" School
+GymDepartment "1" o-- "2" Gymnasium
+
+MixedDepartment "1" o-- "1" School
+MixedDepartment "1" o-- "1" Gymnasium
+
+Main ..> School
+Main ..> Gymnasium
+Main ..> EducationDepartment
+Main ..> SchoolDepartment
+Main ..> GymDepartment
+Main ..> MixedDepartment
+
+@enduml

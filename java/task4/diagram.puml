@@ -1,0 +1,45 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+interface Cloneable
+
+class StudentCount {
+    - value: int
+
+    + StudentCount(value: int)
+    + GetValue(): int
+    + SetValue(value: int): void
+}
+
+class School {
+    - students: StudentCount
+    - teachers: int
+
+    + School()
+    + School(students: int, teachers: int)
+    + SetStudents(value: int): void
+    + SetTeachers(value: int): void
+    + GetStudents(): int
+    + GetTeachers(): int
+    + GetRatio(): double
+    + clone(): School {override}
+    + DeepClone(): School
+    + SharesStudentsWith(other: School): boolean
+    + Display(): void
+}
+
+class Main {
+    {static} + main(args: String[]): void
+}
+
+Cloneable <|.. School
+
+School "1..*" o-- "1" StudentCount
+
+Main ..> School
+
+@enduml

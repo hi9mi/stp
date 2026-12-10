@@ -1,0 +1,51 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+class School {
+    - students: int
+    - teachers: int
+
+    + School()
+    + School(students: int, teachers: int)
+    + GetStudents(): int
+    + GetTeachers(): int
+    + GetRatio(): double
+    + Display(): void
+}
+
+class Gymnasium {
+    - isGymnasium: int
+
+    + Gymnasium()
+    + Gymnasium(students: int, teachers: int, isGymnasium: int)
+    + GetRatio(): double {override}
+    + Display(): void {override}
+}
+
+class EducationDepartment {
+    - school: School
+    - gymnasium: Gymnasium
+
+    + EducationDepartment(school: School, gymnasium: Gymnasium)
+    + GetAverageRatio(): double
+    + Display(): void
+}
+
+class Main {
+    {static} + main(args: String[]): void
+}
+
+School <|-- Gymnasium
+
+EducationDepartment "1" o-- "1" School
+EducationDepartment "1" o-- "1" Gymnasium
+
+Main ..> School
+Main ..> Gymnasium
+Main ..> EducationDepartment
+
+@enduml
