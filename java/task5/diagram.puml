@@ -1,0 +1,43 @@
+@startuml
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+class School {
+    - students: int
+    - teachers: int
+
+    + Init(students: int, teachers: int): void
+    + Read(scanner: Scanner): void
+    + GetStudents(): int
+    + GetTeachers(): int
+    + GetRatio(): double
+    + Display(): void
+}
+
+class EducationDepartment {
+    - schools: ArrayList<School> {readOnly}
+    - inspectors: int
+
+    + Init(inspectors: int): void
+    + AddSchool(school: School): void
+    + RemoveSchool(index: int): void
+    + GetSchoolCount(): int
+    + Read(scanner: Scanner): void
+    + GetTotalPeople(): int
+    + GetMaxRatioSchool(): School
+    + Display(): void
+}
+
+class Main {
+    {static} + main(args: String[]): void
+}
+
+EducationDepartment "1" o-- "0..*" School
+
+Main ..> School
+Main ..> EducationDepartment
+
+@enduml
